@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="./css-container/all.min.css">
+    <link rel="stylesheet" href="./css-container/bootstrap.min.css">
+    <link rel="stylesheet" href="./css-container/main.css">
+    
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="container app-container d-flex align-items-center justify-content-between">
+
+      <a class="brand d-flex align-items-center gap-3" href="./">
+        <span class="brand-icon"><i class="fa-solid fa-utensils"></i></span>
+        <span>
+          <span class="brand-name d-block">What's For Dinner</span>
+          <span class="brand-sub d-block">Your daily meal inspiration</span>
+        </span>
+      </a>
+
+      <div class="header-actions d-flex align-items-center gap-3">
+        <button class="icon-btn" id="savedBtn" type="button" aria-label="Saved recipes">
+          <i class="fa-solid fa-bookmark"></i>
+          <span class="count-badge d-none" id="savedCount">0</span>
+        </button>
+        <button class="icon-btn" id="historyBtn" type="button" aria-label="Recipe history">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <div class="dropdown">
+          <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+            <li><button class="dropdown-item" id="clearHistory" type="button"><i class="fa-solid fa-clock-rotate-left me-2"></i>Clear history</button></li>
+            <li><button class="dropdown-item" id="clearSaved" type="button"><i class="fa-solid fa-bookmark me-2"></i>Clear saved recipes</button></li>
+          </ul>
+        </div>
+        <span class="avatar">
+          <i class="fa-solid fa-user"></i>
+          <img src="images/avatar.jpg" alt="Profile" onerror="this.classList.add('d-none')">
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container app-container py-4 py-lg-5">
+    <article class="recipe-card" id="recipeCard">
+      <div class="row g-0">
+
+        <div class="col-lg-5">
+          <div class="recipe-media" id="recipeMedia">
+            <span class="media-fallback" id="recipeEmoji"></span>
+            <img id="recipeImage" alt="">
+
+            <span class="rating-pill">
+              <i class="fa-solid fa-star"></i>
+              <strong id="recipeRating"></strong>
+              <small id="recipeReviews"></small>
+            </span>
+
+            <div class="quick-stats">
+              <div class="quick-stat">
+                <i class="fa-solid fa-clock stat-prep"></i>
+                <span>Prep Time</span>
+                <strong id="prepTime"></strong>
+              </div>
+              <div class="quick-stat">
+                <i class="fa-solid fa-fire-burner stat-cook"></i>
+                <span>Cook Time</span>
+                <strong id="cookTime"></strong>
+              </div>
+              <div class="quick-stat">
+                <i class="fa-solid fa-users stat-serve"></i>
+                <span>Servings</span>
+                <strong id="servings"></strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="recipe-body">
+
+            <div class="d-flex gap-2 mb-3">
+              <span class="tag tag-level" id="recipeLevel"></span>
+              <span class="tag tag-cuisine" id="recipeCuisine"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <h1 class="recipe-title" id="recipeTitle"></h1>
+              <div class="d-flex gap-2 flex-shrink-0">
+                <button class="action-btn" id="saveBtn" type="button" aria-label="Save recipe" aria-pressed="false">
+                  <i class="fa-regular fa-bookmark"></i>
+                </button>
+                <button class="action-btn" id="shareBtn" type="button" aria-label="Share recipe">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="recipe-desc" id="recipeDesc"></p>
+
+            <div class="time-alert d-none" id="timeAlert" role="status">
+              <i class="fa-solid" id="timeAlertIcon"></i>
+              <div>
+                <strong id="timeAlertTitle"></strong>
+                <span id="timeAlertText"></span>
+              </div>
+            </div>
+
+            <ul class="nav nav-fill recipe-tabs" id="recipeTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-ingredients" type="button" role="tab" aria-selected="true">
+                  <i class="fa-solid fa-list-check"></i>Ingredients
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-instructions" type="button" role="tab" aria-selected="false">
+                  <i class="fa-solid fa-book-open"></i>Instructions
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-nutrition" type="button" role="tab" aria-selected="false">
+                  <i class="fa-solid fa-chart-pie"></i>Nutrition
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-tips" type="button" role="tab" aria-selected="false">
+                  <i class="fa-solid fa-lightbulb"></i>Chef's Tips
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tab-ingredients" role="tabpanel">
+                <div class="panel-box">
+                  <ol class="numbered-list" id="ingredientList"></ol>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="tab-instructions" role="tabpanel">
+                <div class="panel-box">
+                  <ol class="numbered-list steps" id="stepList"></ol>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="tab-nutrition" role="tabpanel">
+                <div class="panel-box">
+                  <div class="row g-3" id="nutritionGrid"></div>
+                  <p class="nutri-note">Per serving. Percentages are based on a 2,000 kcal daily diet.</p>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="tab-tips" role="tabpanel">
+                <div class="panel-box">
+                  <ul class="tip-list" id="tipList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-footer">
+              <button class="btn-try" id="tryBtn" type="button">
+                <i class="fa-solid fa-rotate"></i>Try Another Recipe
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="listPanel" aria-labelledby="listTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="listTitle"></h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="listBody"></div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div class="toast app-toast" id="toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="2200">
+      <div class="toast-body" id="toastBody"></div>
+    </div>
+  </div>
+
+
+<script src="./js-container/bootstrap.bundle.min.js" ></script>
+    <script src="./js-container/main.js"></script>
+</body>
+</html>
